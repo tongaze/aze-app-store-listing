@@ -1,0 +1,16 @@
+{
+  "device": "watch",
+  "headline": "Check your herbs",
+  "subheadline": "See what's watered",
+  "background": "#143f35",
+  "bottom": "#071919",
+  "foreground": "#ffffff",
+  "secondary": "#a3e7a7",
+  "frame": "#9aa6ac",
+  "headline_top": 0.045,
+  "screen_top": 0.27,
+  "screen_width": 0.66,
+  "font_fraction": 0.086,
+  "subtitle_fraction": 0.048,
+  "font_index": 0
+}

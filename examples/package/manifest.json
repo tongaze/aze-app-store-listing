@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "full",
+  "release_type": "first",
+  "platforms": [
+    "iphone"
+  ],
+  "sizes": {
+    "iphone": [
+      1206,
+      2622
+    ]
+  },
+  "icons": {
+    "ios": {
+      "file": "icons/ios.png",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "locales": {
+    "en-US": {
+      "name": "Pocket Plot",
+      "subtitle": "Track which herbs you watered",
+      "promotional_text": "A second cup of water for the basil? Check the list before you pour.",
+      "description": "See which herbs you have watered during this session. Tap a plant to mark it as watered, or tap again to undo.",
+      "keywords": "garden,basil,mint,rosemary,watering",
+      "screenshots": {
+        "iphone": [
+          "screenshots/en-US/01.png"
+        ]
+      },
+      "raw": [
+        "raw/garden.png"
+      ],
+      "editable": [
+        "source/layout.json",
+        "source/artwork.py"
+      ],
+      "creative_assets": {
+        "header": "art/header.png",
+        "search_results": "art/search-results.png",
+        "header_preview": "preview/header.png",
+        "search_results_preview": "preview/search-results.png"
+      }
+    }
+  }
+}

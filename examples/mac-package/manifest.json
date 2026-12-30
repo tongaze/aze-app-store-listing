@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "scope": "full",
+  "release_type": "first",
+  "platforms": [
+    "macos"
+  ],
+  "sizes": {
+    "macos": [
+      2880,
+      1800
+    ]
+  },
+  "icons": {
+    "macos": {
+      "file": "icons/macos.png",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "app": {
+    "version": "1.0",
+    "build": "1",
+    "bundle_id": "org.example.PocketPlot",
+    "primary_category": "Lifestyle",
+    "primary_language": "zh-Hans",
+    "copyright": "2026 Pocket Plot Demo"
+  },
+  "pending": [
+    "离线示例没有线上支持页或隐私政策，不能用于提交。"
+  ],
+  "locales": {
+    "zh-Hans": {
+      "name": "口袋花圃",
+      "subtitle": "记下刚浇过的香草",
+      "promotional_text": "端起水壶又忘了薄荷浇过没？先看一眼清单。",
+      "description": "每浇完一盆，点一下「标记已浇水」。罗勒、薄荷、迷迭香，哪盆还没浇，一眼就知道。\n\n点错了？再点一下就能撤销。清单只记录本次操作，重新启动后恢复示例状态。",
+      "keywords": "阳台种植,浇水记录,迷迭香,小盆栽,种香草",
+      "copy_file": "copy/zh-Hans.md",
+      "aso": "给阳台养香草、浇水时容易被打断的人。首图用薄荷和罗勒的不同状态回答“刚才浇过没”，第二张展示点击后计数从 1 到 2。关键词围绕盆栽和浇水场景，未测搜索量。",
+      "creative_assets": {
+        "header": "art/header.png",
+        "search_results": "art/search-results.png",
+        "header_preview": "preview/header.png",
+        "search_results_preview": "preview/search-results.png"
+      },
+      "raw": [
+        "raw/zh-Hans-01.png",
+        "raw/zh-Hans-02.png"
+      ],
+      "editable": [
+        "source/artwork.py",
+        "source/PocketPlotMac.swift",
+        "source/compose.py",
+        "source/placement_previews.py",
+        "source/zh-Hans-01.json",
+        "source/zh-Hans-02.json"
+      ],
+      "screenshots": {
+        "macos": [
+          "screenshots/zh-Hans/macos/01.png",
+          "screenshots/zh-Hans/macos/02.png"
+        ]
+      },
+      "screenshot_sources": {
+        "macos": [
+          {
+            "order": 1,
+            "raw": "raw/zh-Hans-01.png",
+            "final": "screenshots/zh-Hans/macos/01.png",
+            "editable": "source/zh-Hans-01.json"
+          },
+          {
+            "order": 2,
+            "raw": "raw/zh-Hans-02.png",
+            "final": "screenshots/zh-Hans/macos/02.png",
+            "editable": "source/zh-Hans-02.json"
+          }
+        ]
+      }
+    },
+    "en-US": {
+      "name": "Pocket Plot",
+      "subtitle": "Track which herbs you watered",
+      "promotional_text": "About to water the mint twice? Glance at the list before you pour.",
+      "description": "Click Mark watered as you move from basil to mint to rosemary. See how many pots you’ve watered in this session.\n\nClick a checkmark to undo a mistake. The sample list resets when you restart the app.",
+      "keywords": "garden,basil,mint,rosemary,watering,plants",
+      "copy_file": "copy/en-US.md",
+      "aso": "Target kitchen gardeners checking a watering round. Lead with the mixed list, then isolate the basil click. Plant names extend the subtitle’s task vocabulary. Search demand is unmeasured.",
+      "creative_assets": {
+        "header": "art/header.png",
+        "search_results": "art/search-results.png",
+        "header_preview": "preview/header.png",
+        "search_results_preview": "preview/search-results.png"
+      },
+      "raw": [
+        "raw/en-US-01.png",
+        "raw/en-US-02.png"
+      ],
+      "editable": [
+        "source/artwork.py",
+        "source/PocketPlotMac.swift",
+        "source/compose.py",
+        "source/placement_previews.py",
+        "source/en-US-01.json",
+        "source/en-US-02.json"
+      ],
+      "screenshots": {
+        "macos": [
+          "screenshots/en-US/macos/01.png",
+          "screenshots/en-US/macos/02.png"
+        ]
+      },
+      "screenshot_sources": {
+        "macos": [
+          {
+            "order": 1,
+            "raw": "raw/en-US-01.png",
+            "final": "screenshots/en-US/macos/01.png",
+            "editable": "source/en-US-01.json"
+          },
+          {
+            "order": 2,
+            "raw": "raw/en-US-02.png",
+            "final": "screenshots/en-US/macos/02.png",
+            "editable": "source/en-US-02.json"
+          }
+        ]
+      }
+    }
+  }
+}

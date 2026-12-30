@@ -1,0 +1,10 @@
+{
+  "headline": "See which herbs you watered",
+  "background": "#ECF4E7",
+  "foreground": "#203B27",
+  "frame": "#29472E",
+  "headline_top": 0.11,
+  "screen_top": 0.25,
+  "screen_width": 0.78,
+  "font_fraction": 0.057
+}

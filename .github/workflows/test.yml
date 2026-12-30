@@ -1,0 +1,26 @@
+name: Release package checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ['3.9', '3.12']
+        include:
+          - os: windows-latest
+            python: '3.12'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r skills/aze-app-store-listing/requirements.txt
+      - run: python -IB -m unittest discover -s tests -v
+      - run: python -IB skills/aze-app-store-listing/scripts/validate_release.py examples/package/manifest.json
+      - name: Test documented PowerShell installation, import and delivery
+        if: runner.os == 'Windows'
+        run: python -IB tests/windows_smoke.py

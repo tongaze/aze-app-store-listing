@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aze App Store 上架资料包"
+  short_description: "制作含 macOS 真实截图、双语文案、图标和推广素材的可移动离线审阅包"
+  default_prompt: "使用 $aze-app-store-listing 为当前 App 准备上架资料，按指定语言和范围保留源资料、manifest.json 并生成离线 index.html。"

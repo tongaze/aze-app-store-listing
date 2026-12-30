@@ -1,0 +1,15 @@
+{
+  "device": "macos",
+  "canvas": [
+    2880,
+    1800
+  ],
+  "background": "#d6f2ed",
+  "foreground": "#143f35",
+  "headline": "Which herbs did you water?",
+  "headline_top": 0.075,
+  "font_fraction": 0.05,
+  "screen_top": 0.23,
+  "screen_width": 0.89,
+  "frame": "#143f35"
+}

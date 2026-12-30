@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>App Store · 资料审阅</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:92px}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#172d2b;background:#f5f7f6;--green:#126551;--line:#dce4e1;--dim:#576d67}
+a{color:var(--green);text-decoration:none}button,a,summary{cursor:pointer}button,.btn{display:inline-block;background:white;font:inherit;font-size:13px;color:var(--green);border:1px solid var(--line);padding:6px 13px;border-radius:9px;font-weight:550}
+button:hover,.btn:hover{background:#e6efec}button:focus-visible,a:focus-visible{outline:3px solid #3b82f6}.primary,.tabs [aria-pressed=true]{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#10473d}
+.wrap{width:min(1180px,92%);margin:auto}header{position:sticky;top:0;background:#fffffffa;border-bottom:1px solid var(--line);z-index:2}
+.row,nav,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}nav{gap:22px;padding:14px 0;font-size:14px}nav a{color:#405650}nav b{margin-right:auto}nav a:hover{text-decoration:underline}
+.tabs{gap:3px;background:#e6ece9;padding:4px;border-radius:12px}.tabs button{background:none;border:0;color:#334c45}.tabs button:hover{box-shadow:inset 0 0 0 1px #abc7be}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;line-height:1.3}h2,summary{font-size:21px;letter-spacing:-.025em;font-weight:660}h3{font-size:16px}
+.hero{padding:36px 0 22px;gap:20px}.hero .icon{width:80px;border-radius:18px}.icon{width:56px;border-radius:13px;display:block}.muted,small{color:var(--dim);font-size:13px}.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:bold;color:var(--green)}.badge{padding:4px 10px;border-radius:7px;font-weight:550;font-size:13px;background:#dfefe8;color:var(--green)}.warn{color:#894a00;background:#fff0d2}
+section,details{margin-bottom:28px}.panel,details{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}.head{margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px}.info{gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))}
+.value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.copy{padding:3px 9px;font-size:12px}.k{font-weight:600;color:#38574e;font-size:13px}
+.field{padding:15px 0;border-bottom:1px solid var(--line);gap:18px;grid-template-columns:145px repeat(var(--cols),minmax(0,1fr));display:grid}.field:last-child{border:0;padding-bottom:0}.field .value{margin-top:6px}.compact{padding:3px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}.shots.portrait{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+figure{margin:0;padding:12px!important}.picture{padding:0;display:block;width:100%;background:#edf1f0;border:none;overflow:hidden;position:relative}.picture img{width:100%;display:block;object-fit:contain}.picture:hover:after{content:"＋";position:absolute;top:9px;right:10px;color:white;background:#152822c9;border-radius:20px;padding:3px 10px;font-size:18px}
+figcaption{padding:10px 3px 1px}.path{font:12px/1.6 ui-monospace,monospace;color:var(--dim);overflow-wrap:anywhere}.asset img{height:168px}.asset{background:#f0f3f2}.mock{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.banner{width:100%;display:block;max-height:186px;object-fit:cover;border-radius:10px}.store{padding:16px}.store .row{margin:14px 0}.store .get{margin-left:auto;color:#1261ca;background:#edf3fa;border-radius:22px;padding:3px 17px;font-weight:600}.strip{display:flex;gap:6px;overflow:auto}.strip img{width:32%;height:auto;object-fit:contain;border-radius:6px}.strip.wide img{width:48%}
+details[open] summary{margin-bottom:14px}details+details{margin-top:-12px}li{overflow-wrap:anywhere}footer{padding-bottom:42px}
+dialog{border:none;max-width:98vw;max-height:96vh;padding:14px;border-radius:14px;color:inherit}dialog::backdrop{background:#071813ce}dialog .scroll{max-height:78vh;max-width:92vw;overflow:auto;margin-top:10px}dialog img{display:block;max-width:100%;max-height:76vh;margin:auto}dialog img.zoom{max-width:none;max-height:none}#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#16362f;color:white;padding:10px 20px;border-radius:12px;z-index:4}#toast:empty{display:none}textarea{display:block;width:70vw;height:30vh}
+@media(max-width:760px){header{position:static}html{scroll-padding-top:12px}nav{gap:12px}nav b{width:100%}.panel,details{padding:15px}.mock,.field{grid-template-columns:1fr}.field{gap:8px}.hero{padding:23px 0}.hero .icon{width:58px}.tabs button{padding:6px 10px}.head{gap:10px}}
+</style>
+<header><nav class="wrap"><b>App Store　/　资料审阅</b>
+<a href="#copy">文案</a><a href="#shots">截图</a><a href="#store">商店模拟</a><a href="#assets">素材</a><a href="#checks">校验</a><span id="all"></span></nav></header>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status"></div>
+<dialog id="viewer"><div class="row between"><b id="caption"></b><div class="row" id="tools"></div></div><div class="scroll"><img id="large" alt="放大查看"></div></dialog>
+<dialog id="manual"><p>浏览器限制了自动复制，请按 ⌘C 或 Ctrl+C</p><textarea readonly></textarea><button onclick="this.parentElement.close()">关闭</button></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent), m=data.manifest;
+const langs=Object.keys(m.locales), platforms=m.scope==="copy"?[]:m.platforms, files=new Set(data.files);
+const titles={name:"名称",subtitle:"副标题",promotional_text:"推广文本",description:"描述",keywords:"关键词",whats_new:"此版本更新内容",support_url:"支持网址",marketing_url:"营销网址",privacy_url:"隐私政策网址"};
+const basics={version:"版本",build:"构建版本",bundle_id:"Bundle ID",sku:"SKU",primary_category:"主类别",secondary_category:"次类别",primary_language:"主要语言",copyright:"版权",review_notes:"审核备注",price:"价格",availability:"销售范围",apple_id:"Apple ID"};
+const devices={iphone:"iPhone",ipad:"iPad",watch:"Apple Watch",macos:"macOS",ios:"iOS"};
+const languages={"zh-Hans":"简体中文","en-US":"English"};
+const placements={header:"产品页标题图",search_results:"搜索结果图",header_preview:"标题图 · 裁切模拟",search_results_preview:"搜索结果 · 裁切模拟"};
+let lang=langs.includes("zh-Hans")?"zh-Hans":langs[0], compare=false, platform=platforms[0], kind="final",timer;
+const chosen=()=>compare?langs:[lang];
+const url=path=>"./"+path.split("/").map(encodeURIComponent).join("/");
+function el(tag,cls="",text=""){
+  const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;
+}
+function box(cls,...nodes){const b=el("div",cls);b.append(...nodes);return b}
+function btn(label,action,cls=""){const b=el("button",cls,label);b.onclick=action;return b}
+let downloading=null;
+function receive(chunks){
+  if(!downloading)return;
+  const {name}=downloading;
+  const parts=chunks.map(chunk=>{
+    if(Uint8Array.fromBase64)return Uint8Array.fromBase64(chunk);
+    const raw=atob(chunk),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    return bytes
+  });
+  const blob=URL.createObjectURL(new Blob(parts,{type:"application/octet-stream"}));
+  const a=el("a");a.href=blob;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(blob),60000);
+  downloading=null;$("toast").textContent=""
+}
+function link(path,label,cls="btn"){
+  const a=el("a",cls,label);a.href=url(path);a.download=path.split("/").pop();
+  a.onclick=e=>{
+    e.preventDefault();if(downloading)return;
+    downloading={path,name:a.download};clearTimeout(timer);$("toast").textContent="准备下载…";
+    const script=el("script");script.src=url(data.sources[path]);
+    script.onload=script.onerror=()=>{
+      script.remove();
+      if(downloading){downloading=null;$("toast").textContent="文件不完整，请检查 downloads 目录"}
+    };
+    document.body.append(script)
+  };
+  return a
+}
+function tabs(choices,current,select){
+  const row=box("tabs");
+  for(const [value,label] of choices){
+    const b=btn(label,()=>{select(value);draw()});
+    b.setAttribute("aria-pressed",value===current);row.append(b)
+  }
+  return row
+}
+function img(path,alt,cls=""){
+  const i=el("img",cls);i.alt=alt;
+  if(files.has(path))i.src=url(path);
+  i.onerror=()=>{i.alt="图片丢失，请检查整包路径";i.classList.add("warn")};
+  return i
+}
+function copy(value){
+  const b=btn("复制",async()=>{
+    try{await navigator.clipboard.writeText(value)}
+    catch{
+      const t=document.querySelector("textarea");t.value=value;$("manual").showModal();t.select();
+      try{if(!document.execCommand("copy"))return;$("manual").close()}catch{return}
+    }
+    clearTimeout(timer);$("toast").textContent="已复制";timer=setTimeout(()=>$("toast").textContent="",1350)
+  },"copy");return b
+}
+function cell(label,v,key){
+  const top=box("row between",el("span","k",label));
+  if(!v)return box("",top,el("span","muted","未提供"));
+  const limit=key==="review_notes"?[0,4000]:data.limits[key];
+  if(limit){
+    const bytes=key==="keywords"||key==="review_notes";
+    const len=bytes?new TextEncoder().encode(v).length:Array.from(v).length;
+    top.append(el("small",len>limit[1]||len<limit[0]?"warn":"",len+" / "+limit[1]+(bytes?" 字节":" 字符")))
+  }
+  top.append(copy(v));return box("",top,el("div","value",v))
+}
+function section(id,title,...actions){
+  const s=el("section");s.id=id;s.append(box("row between head",el("h2","",title),...actions));$("main").append(s);return s
+}
+function details(title,open=false){const d=el("details");d.open=open;d.append(el("summary","",title));$("main").append(d);return d}
+function show(path,title,pair){
+  const big=$("large");big.className="";big.src=url(path);$("caption").textContent=title;
+  const tools=$("tools");tools.replaceChildren();
+  if(pair)for(const [key,label] of [["raw","原图"],["final","成图"]]){
+    tools.append(btn(label,()=>show(pair[key],title,pair),pair[key]===path?"primary":""))
+  }
+  tools.append(btn("1:1 / 适应",()=>big.classList.toggle("zoom")),link(path,"下载"),btn("关闭",()=>$("viewer").close()));
+  if(!$("viewer").open)$("viewer").showModal()
+}
+function card(path,title,pair){
+  const f=el("figure","panel"),picture=btn("",()=>show(path,title,pair),"picture"+(pair?"":" asset"));
+  const i=img(path,title),size=el("small");
+  i.onload=()=>size.textContent=i.naturalWidth+" × "+i.naturalHeight;
+  picture.append(i);const caption=el("figcaption");
+  caption.append(box("row between",el("b","",title),size,link(path,"下载")),el("div","path",path));
+  if(pair)caption.append(link(pair.editable,"可编辑源","muted"));
+  f.append(picture,caption);return f
+}
+function iconFor(p){return m.icons?.[["ipad","iphone"].includes(p)?"ios":p]?.file}
+function store(s,l,fields){
+  const group=box("mock"),art=fields.creative_assets;
+  for(const search of [false,true]){
+    const b=box("panel store",el("div","row head muted",l+"　/　"+(search?"搜索结果":"产品页")));
+    const a=art[search?"search_results":"header"];
+    b.append(img(a,"展示位模拟","banner"),box("row",img(iconFor(platform),"图标","icon"),
+      box("",el("h3","",fields.name),el("div","muted",fields.subtitle)),el("span","get","…")));
+    const strip=box("strip"+(m.sizes[platform][0]>m.sizes[platform][1]?" wide":""));
+    for(const file of fields.screenshots[platform].slice(0,search?3:10))strip.append(img(file,"截图"));
+    b.append(strip);group.append(b)
+  }
+  s.append(group)
+}
+function draw(){
+  const main=$("main");main.replaceChildren();
+  const first=m.locales[lang],full=m.scope==="full",app=m.app||{};
+  const hero=box("row between hero"),info=box("row");
+  if(full)info.append(img(iconFor(platform),"图标","icon"));
+  info.append(box("",el("p","eyebrow","OFFLINE REVIEW　/　"+(m.release_type==="first"?"首发":"更新")+"　·　"+m.scope.toUpperCase()),
+    el("h1","",first.name||"截图审阅"),el("p","muted",[app.version,...platforms.map(p=>devices[p]),langs.length+" 种语言"].filter(Boolean).join("　·　"))));
+  const options=langs.map(l=>[l,languages[l]||l]);if(langs.length>1)options.push(["all","对照"]);
+  hero.append(info,tabs(options,compare?"all":lang,v=>{compare=v==="all";if(!compare)lang=v}));main.append(hero);
+  const panel=box("panel"),meta=box("grid info");
+  for(const [k,v] of Object.entries(app))meta.append(cell(basics[k]||k,v,k));
+  panel.append(box("row between"+(meta.childElementCount?" head":""),el("h3","","基本信息"),
+    box("row",el("span","badge",full?"整包自动检查通过":"部分检查通过"),el("span","badge"+(data.pending.length?" warn":""),data.pending.length+" 待办 · "+data.review.length+" 人工复核"),link("manifest.json","清单 JSON"))),meta);
+  const basic=el("section");basic.append(panel);main.append(basic);
+  if(m.scope!=="screenshots"){
+    const s=section("copy","商店文案",box("row",...chosen().map(l=>link(m.locales[l].copy_file,l+" 原文"))));
+    const grid=box("panel");grid.style.setProperty("--cols",chosen().length);
+    for(const [k,label] of Object.entries(titles)){
+      if(k==="whats_new"&&m.release_type==="first")continue;
+      if(k==="marketing_url"&&!chosen().some(l=>m.locales[l][k]))continue;
+      grid.append(box("field",el("h3","",label),...chosen().map(l=>cell(l,m.locales[l][k],k))))
+    }
+    s.append(grid)
+  }
+  if(platforms.length){
+    const shots=section("shots","截图顺序",box("row",tabs(platforms.map(p=>[p,devices[p]]),platform,p=>platform=p),
+        tabs([["final","成图"],["raw","原图"]],kind,v=>kind=v)));
+    const [w,h]=m.sizes[platform];
+    for(const l of chosen()){
+      const entries=m.locales[l].screenshot_sources[platform];
+      const title=l+"　·　"+entries.length+" 张"+(kind==="final"?"　·　"+w+" × "+h:"");
+      shots.append(box("row between head",el("h3","",title),link(data.groups[l][platform][kind],"下载整组 "+(kind==="raw"?"原图":"成图")+" ↓")));
+      const list=box("shots head"+(h>w?" portrait":""));
+      for(const entry of entries)list.append(card(entry[kind],String(entry.order).padStart(2,"0")+"　"+devices[platform],entry));
+      shots.append(list)
+    }
+  }
+  if(full){
+    const s=section("store","商店模拟",el("span","muted",devices[platform]+" · 仅模拟布局，实际展示位及系统遮挡需另行确认"));
+    const assets=section("assets","图标与推广素材");
+    const icons=box("grid head");
+    for(const [target,icon] of Object.entries(m.icons))if(files.has(icon.file))icons.append(card(icon.file,devices[target]+" 图标"));
+    assets.append(icons);
+    for(const l of chosen()){
+      const fields=m.locales[l];store(s,l,fields);const grid=box("grid head");
+      for(const [k,title] of Object.entries(placements))grid.append(card(fields.creative_assets[k],title));
+      if(fields.poster)grid.append(card(fields.poster,"社交海报"));
+      assets.append(el("h3","head",l),grid);
+      if(fields.poster_copy){const p=fields.poster_copy;assets.append(cell("海报文案",[p.headline,p.subheadline,...p.highlights,p.cta].filter(Boolean).join("\n"),"poster"))}
+    }
+  }
+  const aso=details("ASO 分析");
+  for(const l of chosen())aso.append(el("h3","",l),el("p","value",m.locales[l].aso||"见选词和素材依据"));
+  aso.append(link("evidence.md","下载选词和素材依据"));
+  const checks=details("校验与待办　·　"+data.pending.length+" 项待办",data.pending.length>0);checks.id="checks";
+  for(const [label,items] of [["PENDING · 待确认",data.pending],["REVIEW · 人工检查",data.review]]){
+    if(!items.length)continue;
+    const ul=el("ul");for(const item of items)ul.append(el("li","",item));checks.append(el("h3","",label),ul)
+  }
+  const sources=details("原始资料与可编辑文件");
+  for(const path of data.files)sources.append(box("row between compact",el("span","path",path),box("row",copy(path),link(path,"下载"))));
+  main.append(el("footer","muted","本地审阅快照 · 整个文件夹可移动 · 修改资料后请重新生成 · 未连接 App Store Connect"));
+  for(const a of document.querySelectorAll("nav a[href^='#']"))a.hidden=!$(a.hash.slice(1))
+}
+$("all").append(data.archived?el("span","badge","整包已解压"):link("downloads/release.zip","下载整包 ↓","btn primary"));
+draw();
+</script>
+</html>

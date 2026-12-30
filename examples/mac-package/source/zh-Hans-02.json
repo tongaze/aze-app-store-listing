@@ -1,0 +1,15 @@
+{
+  "device": "macos",
+  "canvas": [
+    2880,
+    1800
+  ],
+  "background": "#ffedbd",
+  "foreground": "#143f35",
+  "headline": "浇完一盆，点一下",
+  "headline_top": 0.075,
+  "font_fraction": 0.05,
+  "screen_top": 0.23,
+  "screen_width": 0.89,
+  "frame": "#143f35"
+}

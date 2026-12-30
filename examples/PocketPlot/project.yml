@@ -1,0 +1,18 @@
+name: PocketPlot
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  PocketPlot:
+    type: application
+    platform: iOS
+    sources: [PocketPlot.swift, Assets.xcassets]
+    settings:
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      PRODUCT_BUNDLE_IDENTIFIER: org.example.releasekit.pocketplot
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      TARGETED_DEVICE_FAMILY: "1"
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
